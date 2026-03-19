@@ -1,0 +1,96 @@
+.auth-container {
+  display: flex;
+  background: #166534;
+  color: white;
+  flex-direction: row;
+  overflow: hidden;
+  height: auto;          /* remove fixed full height */
+  min-height: 80vh;      /* optional: still give it good height */
+  margin-top: 80px;      /* space from top for header/categories */
+}
+
+.auth-right {
+  flex: 0.8;
+  padding: 40px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #166534;
+  min-height: auto;      /* remove full height */
+}
+
+
+.auth-left img {
+  width: 100%;        /* make image fill left side */
+  height: 100%;
+  object-fit: cover;  /* cover entire area */
+  border-radius: 0;   /* remove rounding for full edge */
+}
+
+/* RIGHT FORM */
+.auth-right {
+  flex: 0.8; /* form side smaller */
+  padding: 0 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  background: #166534; /* main green background */
+}
+
+.brand {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  color: #facc15;
+  text-align: left;
+}
+
+.auth-right h2 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  color: #e5e5e5;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.auth-form input {
+  padding: 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1.1rem;
+}
+
+.auth-form button {
+  padding: 16px;
+  background: #facc15;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.auth-form button:hover {
+  background: #eab308;
+}
+
+.toggle-text {
+  margin-top: 20px;
+  font-size: 1rem;
+}
+
+.toggle-text span {
+  color: #facc15;
+  cursor: pointer;
+  font-weight: bold;
+}

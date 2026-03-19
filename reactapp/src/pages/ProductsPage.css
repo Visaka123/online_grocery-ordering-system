@@ -1,0 +1,406 @@
+/* ================= HERO SLIDER ================= */
+.hero-slider {
+  position: relative;
+  width: 100%;
+  height: 500px; /* increased height */
+  overflow: hidden;
+  aspect-ratio: 16 / 6; /* maintains shape instead of fixed height */
+  margin-bottom: 30px;
+}
+
+.hero-slider .slide {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.hero-slider .slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.hero-slider .slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* keep proportions */
+  border-radius: 10px;
+}
+
+/* ================= PRODUCTS GRID ================= */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================= PRODUCT CARD ================= */
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 400px;
+  position: relative; /* for discount badge */
+}
+
+/* ✅ Fixed product image */
+.product-img {
+  width: 100%;
+  height: 600px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+  padding: 5px;
+}
+
+/* 🔥 Discount Badge - Modern UI */
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: linear-gradient(135deg, #ff5722, #e91e63);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 4px 10px;
+  border-radius: 20px;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease;
+}
+
+.discount:hover {
+  transform: scale(1.05);
+}
+
+.original-price {
+  text-decoration: line-through;
+  color: gray;
+}
+
+/* 🟢 Add to Cart Button - Modern Style */
+.product-card button {
+  margin-top: auto;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #28a745, #218838);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-card button:hover {
+  background: linear-gradient(135deg, #218838, #1e7e34);
+  transform: translateY(-2px);
+  box-shadow: 0px 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.product-card button:active {
+  transform: translateY(0);
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= QUANTITY SECTION ================= */
+.quantity-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.quantity-section input {
+  width: 50px;
+  margin-left: 5px;
+  padding: 5px;
+  text-align: center;
+}
+
+/* ================= PAGE LAYOUT ================= */
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+/* ================= CART SUMMARY ================= */
+.cart-summary {
+  background: #e9f9ef; /* 🌿 soft green background */
+  padding: 20px;
+  margin: 25px auto;
+  border-radius: 18px; /* rounded outer box */
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.12);
+  max-width: 450px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-summary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 10px 20px rgba(0,0,0,0.18);
+}
+
+.cart-summary h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: #2d7a36;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+  text-align: center;
+  border-radius: 8px;
+  background: #d0f0da; /* light header highlight */
+  padding: 10px;
+}
+
+/* ================= CART ITEMS ================= */
+.cart-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-summary li {
+  background: #ffffff; /* white inner cards */
+  padding: 12px 15px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #ddd;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-summary li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart-summary li:last-child {
+  margin-bottom: 0;
+}
+
+.cart-summary strong {
+  color: #28a745;
+}
+
+/* 🟢 Checkout button */
+.cart-summary .checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 12px;
+  text-align: center;
+  background: #28a745;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cart-summary .checkout-btn:hover {
+  background: #218838;
+  transform: scale(1.03);
+}
+
+/* ================= CART SUMMARY ================= */
+.cart-summary {
+  background: #ffffff;
+  padding: 20px;
+  margin: 25px auto;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  max-width: 400px;
+}
+
+.cart-summary h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+}
+
+.cart-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cart-summary li {
+  padding: 10px 0;
+  border-bottom: 1px dashed #ddd;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.cart-summary li:last-child {
+  border-bottom: none;
+}
+
+.cart-summary strong {
+  color: #28a745;
+}
+
+.cart-summary .checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  text-align: center;
+  background: #28a745;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cart-summary .checkout-btn:hover {
+  background: #218838;
+}
+
+/* ================= FIXED CART BAR ================= */
+.cart-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0; 
+  right: 0;
+  background: #28a745;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 20px;
+  font-size: 16px;
+}
+
+.cart-bar button {
+  background: white;
+  color: #28a745;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+}
+/* ================= CART SUMMARY ================= */
+.cart-summary {
+  background: #ffffff;
+  padding: 20px;
+  margin: 25px auto;
+  border-radius: 12px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+  max-width: 400px;
+}
+
+.cart-summary h2 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: #333;
+  border-bottom: 2px solid #28a745;
+  padding-bottom: 8px;
+}
+
+.cart-summary ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* 🟢 Each cart item as a rounded box */
+.cart-summary li {
+  background: #f9f9f9;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #eee;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cart-summary li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart-summary li:last-child {
+  margin-bottom: 0;
+}
+
+.cart-summary strong {
+  color: #28a745;
+}
+/* ================= PRODUCT CARD ================= */
+.product-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 400px;
+  position: relative; /* for discount badge */
+}
+
+/* 🔹 Default Product Image */
+.product-card .product-img {
+  width: 100%;
+  height: 200px; /* regular products */
+  object-fit: contain;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  background: #f9f9f9;
+  padding: 5px;
+}
+
+/* 🔹 Best Sellers Product Image */
+.best-sellers-section .product-card .product-img {
+  height: 200px; /* make image bigger */
+  object-fit: cover; /* fill nicely */
+}
+
+/* 🟢 Checkout button */
+.cart-summary .checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px;
+  text-align: center;
+  background: #28a745;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cart-summary .checkout-btn:hover {
+  background: #218838;
+}
